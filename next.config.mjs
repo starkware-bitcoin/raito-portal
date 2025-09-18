@@ -5,6 +5,34 @@ const nextConfig = {
     optimizePackageImports: ['@vercel/analytics', '@vercel/speed-insights'],
   },
 
+  // Turbopack configuration removed - using webpack fallbacks instead
+
+  // Webpack configuration for handling Node.js modules in browser
+  webpack: (config, { isServer, webpack }) => {
+    if (!isServer) {
+      // Fallbacks for Node.js modules in browser
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        path: false,
+        crypto: false,
+        stream: false,
+        util: false,
+        buffer: false,
+        process: false,
+      };
+      
+      // Force browser environment for Raito SDK
+      config.plugins.push(
+        new webpack.DefinePlugin({
+          'typeof window': JSON.stringify('object'),
+          'typeof process': JSON.stringify('undefined'),
+        })
+      );
+    }
+    return config;
+  },
+
   // Production optimizations
   compress: true,
   

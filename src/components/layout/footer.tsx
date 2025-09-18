@@ -3,90 +3,14 @@ import Link from "next/link"
 export default function Footer() {
   return (
     <footer className="border-t border-slate-800 bg-surface">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="h-6 w-6 rounded bg-bitcoin flex items-center justify-center">
-                <span className="text-black font-bold text-sm">R</span>
-              </div>
-              <span className="font-bold text-lg text-text-primary">Raito</span>
-            </div>
-            <p className="text-text-secondary text-sm max-w-md">
-              Bitcoin light client with STARK proofs. Don&apos;t trust, verify — with zero-knowledge cryptography.
-            </p>
-          </div>
-          
-          <div className="space-y-4">
-            <h3 className="text-text-primary font-semibold">Resources</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link 
-                  href="https://github.com/keep-starknet-strange/raito" 
-                  target="_blank"
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  GitHub Repository
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/developers" 
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  Documentation
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="https://zerosync.org" 
-                  target="_blank"
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  ZeroSync Protocol
-                </Link>
-              </li>
-            </ul>
-          </div>
-          
-          <div className="space-y-4">
-            <h3 className="text-text-primary font-semibold">Tools</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link 
-                  href="/explorer" 
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  Block Explorer
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/tx-check" 
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  Transaction Verification
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/block-check" 
-                  className="text-text-secondary hover:text-bitcoin transition-colors"
-                >
-                  Header Verification
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        
-        <div className="mt-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">        
+        <div className="flex flex-col sm:flex-row justify-between items-center">
           <p className="text-text-secondary text-sm">
             © 2024 Raito. Open source under MIT License.
           </p>
           <div className="mt-4 sm:mt-0 flex space-x-4">
             <Link 
-              href="https://github.com/keep-starknet-strange/raito" 
+              href="https://github.com/starkware-bitcoin/raito" 
               target="_blank"
               className="text-text-secondary hover:text-bitcoin transition-colors"
             >
