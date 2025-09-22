@@ -92,9 +92,3 @@ mockBlocks.forEach((block) => {
     txidToBlockMap.set(txid, block.height);
   });
 });
-
-// Create a map for quick block hash lookup
-export const hashToBlockMap = new Map<string, MockBlock>();
-mockBlocks.forEach((block) => {
-  hashToBlockMap.set(block.hash, block);
-});

@@ -1,18 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme/theme-toggle"
 import { Icons } from "@/components/ui/icons"
 
-const navigation = [
-  { name: "Explorer", href: "/explorer", icon: Icons.cube, description: "Browse Bitcoin blocks" },
-  { name: "Verify TX", href: "/tx-check", icon: Icons.search, description: "Check transaction inclusion" },
-  { name: "Verify Block", href: "/block-check", icon: Icons.shield, description: "Verify block headers" },
-  { name: "Developers", href: "/developers", icon: Icons.externalLink, description: "APIs and documentation" },
-]
+const navigation: Array<{ name: string; href: string; icon?: React.ComponentType<{ className?: string }>; description?: string }> = []
 
 export default function Navigation() {
   const pathname = usePathname()
@@ -48,11 +44,19 @@ export default function Navigation() {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
-                <div className="flex items-center space-x-2">
-                  <div className="h-8 w-8 rounded-lg bg-bitcoin flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <span className="text-black font-bold text-lg">R</span>
+                <div className="flex items-center space-x-3">
+                  <div className="relative h-8 w-8 group-hover:scale-110 transition-transform duration-300">
+                    <Image
+                      src="/raito-logo.png"
+                      alt="Raito Logo"
+                      fill
+                      className="object-contain"
+                      priority
+                    />
                   </div>
-                  <span className="font-bold text-xl text-text-primary group-hover:text-bitcoin transition-colors">Raito</span>
+                  <div className="flex flex-col">
+                    <span className="font-bold text-xl text-text-primary group-hover:text-bitcoin transition-colors">Raito</span>
+                  </div>
                 </div>
               </Link>
             </div>
@@ -67,12 +71,12 @@ export default function Navigation() {
                     href={item.href}
                     className={cn(
                       "inline-flex items-center px-1 pt-1 text-sm font-medium transition-all duration-300 hover:scale-105 group",
-                      pathname === item.href
+                      (pathname === "/" && item.href.startsWith("#")) || pathname === item.href
                         ? "text-bitcoin border-b-2 border-bitcoin"
                         : "text-text-secondary hover:text-text-primary hover:border-slate-600 border-b-2 border-transparent"
                     )}
                   >
-                    <Icon className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
+                    {Icon && <Icon className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />}
                     {item.name}
                   </Link>
                 )
@@ -83,7 +87,7 @@ export default function Navigation() {
             <div className="hidden md:flex md:items-center space-x-3">
               <ThemeToggle />
               <Link
-                href="https://github.com/keep-starknet-strange/raito"
+                href="https://github.com/starkware-bitcoin/raito"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-text-secondary hover:text-bitcoin transition-all duration-300 hover:scale-110 p-2 rounded-md hover:bg-surface-alt/50"
@@ -156,9 +160,15 @@ export default function Navigation() {
           <div className="flex h-full flex-col">
             {/* Mobile Menu Header */}
             <div className="flex items-center justify-between p-4 border-b border-slate-700">
-              <div className="flex items-center space-x-2">
-                <div className="h-8 w-8 rounded-lg bg-bitcoin flex items-center justify-center">
-                  <span className="text-black font-bold text-lg">R</span>
+              <div className="flex items-center space-x-3">
+                <div className="relative h-8 w-8">
+                  <Image
+                    src="/raito-logo.png"
+                    alt="Raito Logo"
+                    fill
+                    className="object-contain"
+                    priority
+                  />
                 </div>
                 <span className="font-bold text-xl text-text-primary">Raito</span>
               </div>
@@ -176,7 +186,7 @@ export default function Navigation() {
               <div className="p-4 space-y-2">
                 {navigation.map((item, index) => {
                   const Icon = item.icon
-                  const isActive = pathname === item.href
+                  const isActive = (pathname === "/" && item.href.startsWith("#")) || pathname === item.href
                   
                   return (
                     <Link
@@ -194,10 +204,10 @@ export default function Navigation() {
                         "flex items-center justify-center w-10 h-10 rounded-lg mr-4 transition-all duration-300",
                         isActive ? "bg-bitcoin/20" : "bg-surface-alt group-hover:bg-surface"
                       )}>
-                        <Icon className={cn(
+                        {Icon && <Icon className={cn(
                           "h-5 w-5 transition-transform duration-300",
                           isActive ? "text-bitcoin" : "text-text-secondary group-hover:text-text-primary group-hover:scale-110"
-                        )} />
+                        )} />}
                       </div>
                       <div>
                         <div className={cn(
@@ -218,7 +228,7 @@ export default function Navigation() {
               {/* Mobile Menu Footer */}
               <div className="p-4 border-t border-slate-700 mt-4">
                 <Link
-                  href="https://github.com/keep-starknet-strange/raito"
+                  href="https://github.com/starkware-bitcoin/raito"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center p-4 rounded-xl text-text-secondary hover:text-bitcoin hover:bg-surface-alt transition-all duration-300 mobile-hover touch-target group"

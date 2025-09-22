@@ -56,30 +56,8 @@
       "sizes": "512x512",
       "type": "image/png",
       "platform": "wide",
-      "label": "Raito Block Explorer"
+      "label": "Raito Bitcoin STARK Portal"
     }
   ],
-  "shortcuts": [
-    {
-      "name": "Block Explorer",
-      "short_name": "Explorer",
-      "description": "Browse recent Bitcoin blocks with STARK verification",
-      "url": "/explorer",
-      "icons": [{ "src": "/favicon-96x96.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Transaction Check",
-      "short_name": "TX Check",
-      "description": "Verify Bitcoin transaction inclusion",
-      "url": "/tx-check",
-      "icons": [{ "src": "/favicon-96x96.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Block Verification",
-      "short_name": "Block Check",
-      "description": "Verify Bitcoin block header inclusion",
-      "url": "/block-check",
-      "icons": [{ "src": "/favicon-96x96.png", "sizes": "96x96" }]
-    }
-  ]
+  "shortcuts": []
 } 
