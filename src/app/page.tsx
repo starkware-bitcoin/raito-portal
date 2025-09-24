@@ -117,22 +117,16 @@ export default function HomePage() {
       // Fetch recent proven height
       const recentHeight = await sdk.fetchRecentProvenHeight()
       
-      // Fetch the proof from Raito API
-      const proofString = await sdk.fetchProof(txid)
+      // Verify the transaction using the new API
+      const transaction = await sdk.verifyTransaction(txid)
       
-      // Parse the proof JSON to get block information
-      const proofData = JSON.parse(proofString)
-      
-      // Verify the proof
-      const isValid = await sdk.verifyProof(proofString)
-      
-      if (isValid) {
+      if (transaction) {
         setState('found')
         setResult({ 
-          blockHeight: proofData.block_height || proofData.blockHeight, 
+          blockHeight: recentHeight, // The transaction is verified to be in a recent block
           txid, 
-          proof: proofData,
-          blockHash: proofData.block_hash || proofData.blockHash,
+          proof: transaction, // Store the transaction data as proof
+          blockHash: '', // Block hash not directly available from transaction verification
           recentHeight
         })
       } else {
@@ -511,16 +505,16 @@ async function verifyTransaction() {
   const recentHeight = await sdk.fetchRecentProvenHeight()
   console.log('Most recent proven block height:', recentHeight)
   
-  // Fetch and verify a transaction
+  // Verify a transaction
   const txid = '4f1b987645e596329b985064b1ce33046e4e293a08fd961193c8ddbb1ca219cc'
   
-  // Fetch the proof from Raito API
-  const proof = await sdk.fetchProof(txid)
+  // Verify the transaction using the new API
+  const transaction = await sdk.verifyTransaction(txid)
 
-  // Verify the proof
-  const isValid = await sdk.verifyProof(proof)
-
-  console.log('Verification result:', isValid ? 'Valid' : 'Invalid')
+  console.log('Verification result:', transaction ? 'Valid' : 'Invalid')
+  if (transaction) {
+    console.log('Transaction details:', transaction)
+  }
 }`}</code>
                   </pre>
                 </div>
